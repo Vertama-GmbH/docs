@@ -59,6 +59,7 @@ and falls back to the default language when a translation is missing.
 | XÖV code lists | `Products/xoev/codelists/*.yml` | `Vertama-GmbH/elim` → `src/main/resources/de/vertama/xoev/codelists/` | yes | `make sync-specs` — only the lists the synced specs reference (`../xoev/codelists/…`) |
 | ELIM+ OpenAPI spec v0.2.0 (previous) | `Products/ELIMPLUS/api-v0.2.0.yml` | this repo | canonical | n/a — a frozen snapshot kept for the migration guide; deliberately not synced |
 | Problem types (pointer page) | `problems/index.md` | this repo | canonical | n/a — a pointer only: the type pages are served by V.ap itself under `/api/docs/problems/…`, authored in `Vertama-GmbH/elim` → `src/main/resources/de/vertama/<product>/problems/` next to the code that names the types (elim ADR-010, amendment 2026-11-14). The per-product nav entries "Problem Types (V.ap)" are external links to V.ap's index, like the Swagger links |
+| Systemanforderungen (pointer page) | `Reference/system-requirements.md` | this repo | canonical | n/a — a pointer only: V.ap serves its system requirements itself at `/docs/browsers`, public, authored in `Vertama-GmbH/elim` → `src/main/resources/de/vertama/docs/pages/browsers.md` next to the code that sets the browser floor (elim ADR-018, root plan rung 20). Until 2026-12-05 the page here held its own text, which still named the floor from before Tailwind 4 |
 
 URL history: `Products/V.connect/*` moved to top-level `V.connect/*` in the
 2026-08 nav restructure (V.connect uplift), and `how-to/folder-sync-handbuch`
@@ -93,6 +94,9 @@ long-term target. The end state varies per document:
 - **The problem-type pages** made that move first (2026-11-14): V.ap serves
   them next to the code that names the types, and this site keeps one
   pointer page and links. Ownership = publication.
+- **The system requirements** followed (2026-12-05): V.ap serves them at
+  `/docs/browsers`, next to the code that sets the browser floor, and this
+  site keeps one pointer page.
 - **The OpenAPI specs** moved from manual copy to scripted mirror
   (2026-11-14, `make sync-specs`): from a production commit, never from a
   working tree, so the site cannot get ahead of what runs.
